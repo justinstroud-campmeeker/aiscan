@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": ["Bash(yarn build)", "Bash(./bin/dev.js aiscan:*)", "Bash(yarn test)", "Bash(yarn compile)"],
+    "deny": [],
+    "ask": []
+  }
+}

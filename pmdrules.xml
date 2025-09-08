@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="AIScan Apex Rules"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+    <description>
+        AI-powered static analysis rules for Salesforce Apex code.
+        These rules guide the analysis of code quality, security, performance, and maintainability.
+    </description>
+
+    <!-- Best Practices -->
+    <rule name="AvoidLogicInTrigger" 
+          message="Avoid embedding logic directly in triggers. Use helper classes instead."
+          priority="3">
+        <description>
+            Triggers should delegate to handler classes rather than contain business logic directly.
+        </description>
+    </rule>
+
+    <rule name="CheckSOQLInjection"
+          message="Potential SOQL injection vulnerability detected."
+          priority="1">
+        <description>
+            Dynamic SOQL queries should use bind variables or String.escapeSingleQuotes() to prevent injection.
+        </description>
+    </rule>
+
+    <rule name="AvoidHardcodedIds"
+          message="Hardcoded Salesforce IDs should be avoided."
+          priority="2">
+        <description>
+            Hardcoded 15 or 18 character Salesforce IDs make code environment-dependent and fragile.
+        </description>
+    </rule>
+
+    <!-- Performance -->
+    <rule name="AvoidSOQLInLoop"
+          message="SOQL query inside a loop can hit governor limits."
+          priority="1">
+        <description>
+            SOQL queries inside loops can quickly exceed the 100 query limit per transaction.
+        </description>
+    </rule>
+
+    <rule name="AvoidDMLInLoop"
+          message="DML operation inside a loop can hit governor limits."
+          priority="1">
+        <description>
+            DML operations inside loops can exceed the 150 DML statement limit per transaction.
+        </description>
+    </rule>
+
+    <rule name="BulkifyDMLOperations"
+          message="DML operations should be bulkified for better performance."
+          priority="2">
+        <description>
+            Process collections of records in DML operations rather than individual records.
+        </description>
+    </rule>
+
+    <!-- Security -->
+    <rule name="EnforceFieldLevelSecurity"
+          message="Field-level security should be checked before accessing fields."
+          priority="2">
+        <description>
+            Use Schema.sObjectType checks or WITH SECURITY_ENFORCED in SOQL to respect field permissions.
+        </description>
+    </rule>
+
+    <rule name="AvoidRunAsInProduction"
+          message="System.runAs should not be used in production code."
+          priority="2">
+        <description>
+            System.runAs should typically only be used in test methods.
+        </description>
+    </rule>
+
+    <!-- Code Quality -->
+    <rule name="UnusedLocalVariable"
+          message="Unused local variable should be removed."
+          priority="3">
+        <description>
+            Unused variables indicate dead code and should be removed for clarity.
+        </description>
+    </rule>
+
+    <rule name="EmptyCatchBlock"
+          message="Empty catch block should be avoided."
+          priority="2">
+        <description>
+            Empty catch blocks hide exceptions and make debugging difficult.
+        </description>
+    </rule>
+
+    <rule name="MethodNamingConventions"
+          message="Method names should follow camelCase convention."
+          priority="4">
+        <description>
+            Methods should start with lowercase and use camelCase naming.
+        </description>
+    </rule>
+
+    <rule name="ClassNamingConventions"
+          message="Class names should follow PascalCase convention."
+          priority="4">
+        <description>
+            Classes should start with uppercase and use PascalCase naming.
+        </description>
+    </rule>
+
+    <!-- Testing -->
+    <rule name="TestMethodsMustUseTestAnnotation"
+          message="Test methods should use @IsTest annotation instead of testMethod keyword."
+          priority="3">
+        <description>
+            The @IsTest annotation is preferred over the deprecated testMethod keyword.
+        </description>
+    </rule>
+
+    <rule name="TestClassesShouldHaveAssertions"
+          message="Test methods should contain assertions to validate behavior."
+          priority="2">
+        <description>
+            Test methods without assertions don't verify expected behavior.
+        </description>
+    </rule>
+
+    <!-- Governor Limits -->
+    <rule name="CheckHeapSize"
+          message="Large data operations may exceed heap size limits."
+          priority="2">
+        <description>
+            Monitor memory usage when processing large datasets to avoid heap size limits.
+        </description>
+    </rule>
+
+    <rule name="CheckCPUTime"
+          message="Complex operations may exceed CPU time limits."
+          priority="2">
+        <description>
+            Monitor CPU-intensive operations to avoid the 10-second CPU time limit.
+        </description>
+    </rule>
+
+    <!-- Maintainability -->
+    <rule name="AvoidDeepNesting"
+          message="Deeply nested code is hard to read and maintain."
+          priority="3">
+        <description>
+            Avoid nesting beyond 4 levels deep for better code readability.
+        </description>
+    </rule>
+
+    <rule name="LongParameterList"
+          message="Methods with many parameters are hard to maintain."
+          priority="3">
+        <description>
+            Methods with more than 5 parameters should consider using parameter objects.
+        </description>
+    </rule>
+
+</ruleset>
